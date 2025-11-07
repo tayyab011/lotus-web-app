@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "title": "Player Unknowns Battle Ground: PUBG",
+    "coverPhoto": "https://www.pubgmobile.com/images/event/home/part6.jpg",
+    "category": "FPS",
+    "downloadLink": "https://www.pubgmobile.com/en-US/home.shtml",
+    "description": "PUBG Mobile is a fast-paced battle royale game where players fight for survival, strategy, and victory on dynamic maps.",
+    "ratings": "4.5",
+    "developer": "Krafton"
+  },
+  {
+    "id": "2",
+    "title": "Valorant",
+    "coverPhoto": "https://i.guim.co.uk/img/media/d5eab25b9cd2a38580bf8a13e7756b2eb27e6a5d/79_167_1047_628/master/1047.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=ce125ace8778a533f1d1e5b2c40dba0c",
+    "category": "Shooter",
+    "downloadLink": "https://playvalorant.com/",
+    "description": "Valorant is a tactical 5v5 shooter combining precise gunplay with unique agent abilities.",
+    "ratings": "4.8",
+    "developer": "Riot Games"
+  },
+  {
+    "id": "3",
+    "title": "Among Us",
+    "coverPhoto": "https://www.innersloth.com/wp-content/uploads/2024/06/2024roles_nologo-353x212@2x.png",
+    "category": "Party",
+    "downloadLink": "https://innersloth.com/gameAmongUs.php",
+    "description": "Among Us is a fun social deduction game where crewmates must identify the impostor!",
+    "ratings": "4.3",
+    "developer": "Innersloth"
+  },
+  {
+    "id": "4",
+    "title": "The Witcher 3: Wild Hunt",
+    "coverPhoto": "https://www.thewitcher.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F3.b146ed1f.png&w=3840&q=75",
+    "category": "RPG",
+    "downloadLink": "https://thewitcher.com/en/witcher3",
+    "description": "The Witcher 3 offers an open world of monster hunting, deep storytelling, and breathtaking adventures.",
+    "ratings": "4.9",
+    "developer": "CD Projekt Red"
+  },
+  {
+    "id": "5",
+    "title": "Minecraft",
+    "coverPhoto": "https://images.unsplash.com/photo-1606112219348-204d7d8b94ee",
+    "category": "Sandbox",
+    "downloadLink": "https://www.minecraft.net/",
+    "description": "Minecraft lets players build, explore, and survive in a pixelated, infinite block world.",
+    "ratings": "4.7",
+    "developer": "Mojang Studios"
+  },
+  {
+    "id": "6",
+    "title": "Genshin Impact",
+    "coverPhoto": "https://act-webstatic.hoyoverse.com/puzzle/hk4e/pz_df1bhOOLAB/resource/puzzle/2025/09/22/8b6f87634f2f4a030bebe859ace28498_8975737392754621791.png?x-oss-process=image/format,webp/quality,Q_90",
+    "category": "Adventure RPG",
+    "downloadLink": "https://genshin.hoyoverse.com/en/",
+    "description": "Genshin Impact is an anime-style open-world RPG featuring elemental combat and epic exploration.",
+    "ratings": "4.6",
+    "developer": "HoYoverse"
+  },
+  {
+    "id": "7",
+    "title": "Call of Duty: Mobile",
+    "coverPhoto": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/codm/BO7-CODM-REZNOV-PREORDER-TOUT.jpg",
+    "category": "FPS",
+    "downloadLink": "https://www.callofduty.com/mobile",
+    "description": "COD Mobile delivers iconic multiplayer and battle royale experiences on mobile devices.",
+    "ratings": "4.4",
+    "developer": "Activision"
+  },
+  {
+    "id": "8",
+    "title": "Apex Legends",
+    "coverPhoto": "https://drop-assets.ea.com/images/SkUXbkf2wmCYuxSTMCiAu/d59fec614225b5b1e60576087b545fb5/Apex_S26-feature-image-4x3.jpg?im=Resize=(2382)&q=80",
+    "category": "Battle Royale",
+    "downloadLink": "https://www.ea.com/games/apex-legends",
+    "description": "Apex Legends is a squad-based battle royale where unique Legends fight for fame and fortune.",
+    "ratings": "4.6",
+    "developer": "Respawn Entertainment"
+  },
+  {
+    "id": "9",
+    "title": "Cyberpunk 2077",
+    "coverPhoto": "https://www.cyberpunk.net/build/images/pre-order/buy-b/keyart-ue-en@2x-cd66fd0d.jpg",
+    "category": "Action RPG",
+    "downloadLink": "https://www.cyberpunk.net/",
+    "description": "Cyberpunk 2077 is a futuristic open-world game exploring freedom, technology, and rebellion in Night City.",
+    "ratings": "4.2",
+    "developer": "CD Projekt Red"
+  },
+  {
+    "id": "10",
+    "title": "Fortnite",
+    "coverPhoto": "https://cdn2.unrealengine.com/fneco-37-40-fortnitemares-terrifier-webcarousel-1920x1080-1920x1080-dd22097c5682.jpg?resize=1&w=1600",
+    "category": "Battle Royale",
+    "downloadLink": "https://www.epicgames.com/fortnite/",
+    "description": "Fortnite is a battle royale and creative sandbox where players build, shoot, and survive in colorful worlds.",
+    "ratings": "4.5",
+    "developer": "Epic Games"
+  }
+]

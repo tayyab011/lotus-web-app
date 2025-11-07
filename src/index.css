@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* 🌈 Background setup */
+body {
+  background: #cc2b5e; /* fallback for old browsers */
+  background: -webkit-linear-gradient(to bottom, #cc2b5e, #753a88);
+  background: linear-gradient(to bottom, #cc2b5e, #753a88);
+}
+
+.form-bg {
+  background: linear-gradient(135deg, #d94a8c, #8e44ad);
+}
+
+.no-focus:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 🌈 Gradient button base */
+.gradient-button {
+  position: relative;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  z-index: 0;
+}
+
+.gradient-button:hover {
+  transform: scale(1.03);
+}
+
+/* Animated gradient ring (default idle state) */
+.gradient-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #ff6b6b
+  );
+  z-index: -2;
+  filter: blur(10px);
+  transform: rotate(0deg);
+  transition: transform 1.5s ease-in-out, opacity 0.4s ease;
+  opacity: 0.4;
+}
+
+.gradient-button:hover::before {
+  transform: rotate(180deg);
+}
+
+.gradient-button::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: black;
+  border-radius: 47px;
+  z-index: -1;
+  filter: blur(5px);
+}
+
+.gradient-text {
+  color: transparent;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #ff6b6b
+  );
+  background-clip: text;
+  -webkit-background-clip: text; /* Safari */
+  filter: hue-rotate(0deg);
+}
+
+.gradient-button:hover .gradient-text {
+  animation: hue-rotating 2s linear infinite;
+}
+
+.gradient-button:active {
+  transform: scale(0.99);
+}
+
+/* 🌈 Active NavLink animation */
+.gradient-button.active::before {
+  transform: rotate(360deg);
+  animation: border-spin 3s linear infinite;
+  opacity: 1;
+  filter: brightness(1.3) blur(8px);
+}
+
+.gradient-button.active::after {
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.gradient-button.active .gradient-text {
+  animation: hue-rotating 3s linear infinite;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* 🌈 Keyframes */
+@keyframes hue-rotating {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 🌈 Responsive adjustments */
+@media (max-width: 570px) {
+  .gradient-button {
+    padding: 2px 10px;
+    font-size: 10px;
+  }
+}
+
+/* 🌈 Gradient border (for avatars, optional use) */
+.gradient-border {
+  display: inline-block;
+  border-radius: 9999px; /* rounded-full */
+  padding: 4px; /* border width */
+  background: linear-gradient(
+    270deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #ff6b6b
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
+  animation: gradient-rotate 6s ease infinite;
+}
+
+.gradient-border > .inner {
+  display: block;
+  width: 128px;
+  height: 128px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: white;
+}
+
+@keyframes gradient-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .gradient-border > .inner {
+    width: 112px;
+    height: 112px;
+  }
+}
