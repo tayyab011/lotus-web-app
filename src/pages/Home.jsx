@@ -4,19 +4,21 @@ import { useLoaderData } from 'react-router-dom';
 import PopulerGames from '../components/PopulerGames';
 import Newsletter from '../components/Newsletter';
 import Lodaer from '../components/Lodaer';
+import CategoriesSlider from '../components/CategoriesSlider';
+import FAQSection from '../components/FAQsection';
 
 const Home = () => {
     const loaderData=useLoaderData();
    
     return (
-      <div className="w-11/12 mx-auto py-5">
+      <div className="">
         <title>Home</title>
         <Banner />
 
         <PopulerGames loaderData={loaderData} />
-
-        <Newsletter/>
-       
+        <CategoriesSlider loaderData={loaderData} />
+        <Newsletter />
+        <FAQSection/>
       </div>
     );
 };

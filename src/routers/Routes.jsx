@@ -11,6 +11,9 @@ import PrivateRoute from "../mainLayout/PrivateRoute";
 import Lodaer from "../components/Lodaer";
 import NotFound from "../pages/NotFound";
 import Profile from "../pages/Profile";
+import AboutUs from './../pages/AboutUs';
+import Contact from './../pages/Contact';
+import CategoryPage from "../components/CategoryPage";
 
 
 export const router = createBrowserRouter([
@@ -41,7 +44,7 @@ export const router = createBrowserRouter([
         hydrateFallbackElement: <Lodaer />,
         element: (
           <PrivateRoute>
-           <Profile/>
+            <Profile />
           </PrivateRoute>
         ),
       },
@@ -61,13 +64,30 @@ export const router = createBrowserRouter([
         element: <AllGames />,
       },
       {
+        path: "/about",
+        hydrateFallbackElement: <Lodaer />,
+        element: <AboutUs />,
+      },
+      {
+        path: "/contact",
+        hydrateFallbackElement: <Lodaer />,
+        element: <Contact />,
+      },
+      {
+        path: "/category/:name",
+        hydrateFallbackElement: <Lodaer />,
+        loader: () => fetch("/data.json"),
+        element: <CategoryPage />,
+      },
+      {
         path: "/gamedetail/:id",
         loader: () => fetch("/data.json"),
         hydrateFallbackElement: <Lodaer />,
         element: (
-          <PrivateRoute>
+          <GameDetails />
+          /*  <PrivateRoute>
             <GameDetails />
-          </PrivateRoute>
+          </PrivateRoute> */
         ),
       },
       {

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 
 const PopulerGameCard = ({ games }) => {
-    const { title, coverPhoto, description, id } = games;
+    const { title, coverPhoto, description, id ,ratings} = games;
     const navigate=useNavigate()
   return (
     <div className="flex">
@@ -19,7 +19,10 @@ const PopulerGameCard = ({ games }) => {
           <img src={coverPhoto} alt="games" />
         </figure>
         <div className="card-body">
-          <h2 className="card-title gradient-text font-bold">{title}</h2>
+          <div className="flex justify-between">
+            <h2 className="card-title gradient-text font-bold">{title}</h2>
+            <span className='text-orange-400'>{ratings}</span>
+          </div>
           <p className="gradient-text font-semibold">{description}</p>
           <div className="card-actions justify-end">
             {/*  <button

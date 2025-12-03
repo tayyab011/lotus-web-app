@@ -9,7 +9,7 @@ const Root = () => {
   const { state } = useNavigation();
   
     return (
-      <div>
+      <div className='w-11/12 mx-auto'>
         <div className="sticky top-0 h-fit z-50   shadow-xs ">
           <Navbar />
         </div>

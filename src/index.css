@@ -136,12 +136,13 @@ body {
 }
 
 /* 🌈 Responsive adjustments */
-@media (max-width: 570px) {
+  @media (max-width: 1020px) {
   .gradient-button {
-    padding: 2px 10px;
+    padding: 8px 10px;
     font-size: 10px;
+    margin-bottom: 15px;
   }
-}
+} 
 
 /* 🌈 Gradient border (for avatars, optional use) */
 .gradient-border {
@@ -185,7 +186,7 @@ body {
   }
 }
 
-@media (max-width: 640px) {
+ @media (max-width: 640px) {
   .gradient-border > .inner {
     width: 112px;
     height: 112px;

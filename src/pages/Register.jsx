@@ -19,7 +19,7 @@ const navigate=useNavigate()
      const hndlreg=(e)=>{
 e.preventDefault();
 const name=e.target.name.value;
-const photo = e.target.photo.value;
+const photo = e.target.photo.files[0];
 const email = e.target.email.value;
 const password = e.target.password.value;
 const regexEmail = /^[a-z0-9._%+-]+@gmail\.com$/;
@@ -72,37 +72,47 @@ if (!hasUppercase.test(password)) {
 
 registers(email, password).then(()=>{
 
+const formdata=new FormData()
+formdata.append("image", photo);
+fetch(`https://api.imgbb.com/1/upload?key=9b2c1767772c055fb77f5c2ffb1ba293`, {
+  method: "POST",
+  body: formdata,
+})
+  .then((res) => res.json())
+  .then((data) => {
+    const photoURL = data?.data?.url;
+    UpdateUser({ displayName: name, photoURL: photoURL }).then(() => {
+      setUser({ ...auth.currentUser });
 
-UpdateUser({ displayName: name, photoURL:photo}).then(()=>{
-   
-setUser({...auth.currentUser});
-
-  toast.success("User Login Successfull", {
-    position: "top-right",
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: false,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-    theme: "light",
+      toast.success("User Login Successfull", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+      });
+      navigate("/");
+    });
+  })
+  .catch((error) => {
+    if (error.code === "auth/email-already-in-use") {
+      toast.error("email exists", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+      });
+    }
   });
-navigate("/")
 })
-}).catch((error)=>{
-   if (error.code === "auth/email-already-in-use") {
-     toast.error("email exists", {
-       position: "top-right",
-       autoClose: 5000,
-       hideProgressBar: false,
-       closeOnClick: false,
-       pauseOnHover: true,
-       draggable: true,
-       progress: undefined,
-       theme: "light",
-     });
-   }
-})
+
 
   }
 
@@ -153,10 +163,16 @@ if (loading) {
              placeholder="Name"
            />
            <label className="label">Photo URL</label>
-           <input
+           {/*  <input
              name="photo"
              type="text"
              className="input bg-transparent border-0 outline-0 focus:ring-1 focus:ring-secondary focus:bg-transparent active:bg-transparent text-black placeholder-gray-500"
+             placeholder="Photo Url"
+           /> */}
+           <input
+             name="photo"
+             type="file"
+             className="input bg-transparent  cursor-pointer border-0 outline-0 focus:ring-1 focus:ring-secondary focus:bg-transparent active:bg-transparent text-black placeholder-gray-500"
              placeholder="Photo Url"
            />
            <label className="label">Email</label>
